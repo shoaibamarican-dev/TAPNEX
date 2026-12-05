@@ -1,18 +1,34 @@
 NEXO EDITOR PROJECT STATUS
+==========================
 
-Included:
-- Original user-provided index.html preserved unchanged
-- Capacitor 8 package/config scaffold
-- Android package ID com.nexo.editor
-- GitHub Actions debug APK build workflow
-- Supplied LevelPlay app key and ad unit IDs recorded in nexo-ads-config.json
-- Beginner GitHub/Termux instructions
+Implemented in source:
+- Supplied Nexo logo in main UI and Android launcher resources
+- Capacitor Android wrapper (com.nexo.editor)
+- Native Android multi-select media picker for video/image/audio
+- App-private copies of selected media for WebView access
+- Unity LevelPlay Android SDK bootstrap, banner, interstitial and rewarded unit identifiers
+- 5-credit rewarded callback; 5-credit successful-export charge; no charge on failure/cancel
+- Media3 H.264/AAC MP4 export pipeline with progress and cancellation
+- Main-track trim, constant speed, crop rectangle/rotation and still image support
+- Separate native-picked audio-lane source support with timeline offsets
+- Android back-button bridge
+- GitHub Actions debug APK workflow and README
 
-Not implemented:
-- MP4 export engine
-- Native MediaStore gallery UI
-- LevelPlay Android SDK runtime integration and callbacks
-- WhatsApp welcome popup
-- Project persistence / native media save-share / advanced native lifecycle integration
+Not yet fully implemented in export:
+- Transition rendering
+- Overlay video/image lane compositing
+- Text/graphic overlay rendering
+- Visual filter/noise-reduction export rendering
+- Per-track percentage volume processing (except main clip mute / zero volume)
+- Persisting complete edit history/timeline state across restarts
 
-Do not call this a complete feature-finished video editor APK. The GitHub workflow produces a wrapper APK only.
+Configuration still required:
+- Set the actual WhatsApp group invite URL in www/nexo-config.js
+- Ensure mediation adapters and placements are enabled in the user's LevelPlay dashboard
+- Verify ad delivery on a real test device
+
+Verification status:
+- Original inline editor JavaScript passes Node syntax check (after latest edits, rerun before packaging)
+- Native Java/Gradle project has not been compiled here
+- No APK has been built or installed on a physical Android device here
+- GitHub Actions workflow is supplied but has not yet had a successful run

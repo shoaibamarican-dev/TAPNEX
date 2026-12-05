@@ -1,38 +1,62 @@
 name: Build Nexo Editor Android APK
+
 on:
   push:
-    branches: [ main, master ]
+    branches: [main, master]
   workflow_dispatch:
+
 permissions:
   contents: read
-  actions: read
+  actions: write
+
 jobs:
-  build:
+  build-debug-apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
-      - name: Set up Node
+
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - name: Install dependencies
-        run: npm install
-      - name: Generate Android project
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install JavaScript dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build web editor
+        run: npm run build
+
+      - name: Create Capacitor Android project
         run: npx cap add android
-      - name: Sync web app
+
+      - name: Sync Capacitor plugins and web assets
         run: npx cap sync android
+
+      - name: Add Nexo native plugin, ads, exporter and icon
+        run: node scripts/prepare-android.mjs
+
       - name: Build debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
-      - name: Upload APK
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Nexo-Editor-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          retention-days: 14

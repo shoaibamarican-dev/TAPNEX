@@ -1,0 +1,37 @@
+NEXO EDITOR - TERMUX UPLOAD
+===========================
+
+1) Download NexoEditor-Final.zip to the Android Downloads folder.
+
+2) In Termux run:
+
+pkg update -y
+pkg install unzip git -y
+termux-setup-storage
+cd ~
+mkdir -p nexo-final-package
+unzip -o /sdcard/Download/NexoEditor-Final.zip -d ~/nexo-final-package
+
+3) Copy the new project into the TAPNEX repository clone you already created:
+
+cp -r ~/nexo-final-package/NexoEditor-Final/. ~/TAPNEX-upload/
+cd ~/TAPNEX-upload
+
+git status
+
+4) Commit and push:
+
+git add .
+git commit -m "Add Nexo Editor Android project"
+git push origin main
+
+5) Open the TAPNEX repository on GitHub, select Actions, then open
+   "Build Nexo Editor Android APK". If the workflow is successful,
+   download the artifact named "Nexo-Editor-debug-apk".
+
+Notes:
+- This ZIP is the edited source project; it is not a prebuilt APK.
+- If the ZIP was saved under a different filename, adjust the unzip path.
+- Do not share GitHub passwords or access tokens in chat.
+- The WhatsApp invite URL is blank in www/nexo-config.js; set your own
+  actual group invite URL before expecting the Join button to work.

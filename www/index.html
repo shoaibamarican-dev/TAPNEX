@@ -1052,16 +1052,47 @@ body[data-k=capcut] .nrt span{font:500 12px var(--sans);letter-spacing:0}
 body[data-k=capcut] .nrsw{border:0;background:#3a3a3c;box-shadow:none}
 body[data-k=capcut] .nrsw.on{background:var(--cy)}
 body[data-k=capcut] .nrsw i{box-shadow:none;background:#fff}
+
+/* Nexo brand and native wallet */
+.cube{width:52px;height:52px;flex:none;border-radius:13px;overflow:hidden;box-shadow:0 8px 20px rgba(225,6,0,.25)}
+.nexo-brand-logo{display:block;width:100%;height:100%;object-fit:cover;border-radius:13px}
+#nexoWallet{margin:0 0 15px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid rgba(var(--rgb),.32);border-radius:16px;background:rgba(var(--bgrgb),.94);box-shadow:0 10px 22px rgba(var(--rgb),.12)}
+.nx-wallet-left{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:9px;row-gap:2px}
+.nx-wallet-label{font-size:9px;letter-spacing:1.4px;color:var(--mut);font-weight:800}
+#nxCredits{font-size:20px;line-height:1;color:var(--r);font-weight:900;font-variant-numeric:tabular-nums}
+#nxWalletHint{grid-column:1/3;font-size:9px;color:var(--mut)}
+#nxRewardBtn{border:0;border-radius:11px;padding:10px 13px;background:linear-gradient(135deg,var(--r2),var(--rd));color:#fff;font:900 10px var(--mono);letter-spacing:1px;box-shadow:0 6px 13px rgba(var(--rgb),.24)}
+#nxRewardBtn b{font-size:12px}#nxRewardBtn:disabled{opacity:.55}
+#nxAdStatus{min-height:0;margin:-9px 2px 10px;color:var(--mut);font-size:9px;text-align:right;letter-spacing:.3px}
+#nxProgressWrap{display:none;align-items:center;gap:8px;margin:-4px 0 13px;padding:7px 10px;border:1px solid rgba(var(--rgb),.2);border-radius:10px;background:rgba(var(--bgrgb),.9)}
+#nxProgressTrack{height:6px;flex:1;overflow:hidden;border-radius:9px;background:rgba(var(--rgb),.12)}#nxProgressFill{height:100%;width:0;background:linear-gradient(90deg,var(--r2),var(--rd));transition:width .2s}
+#nxProgressText{min-width:34px;color:var(--r);font-size:10px;font-weight:900}#nxCancelBtn{border:0;border-radius:8px;padding:7px 9px;background:#25191b;color:#fff;font:800 9px var(--mono)}
+#nxWaOverlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(0,0,0,.66);backdrop-filter:blur(8px)}
+#nxWaOverlay.on{display:flex;animation:nxFade .22s ease-out}
+#nxWaCard{width:min(100%,370px);padding:24px 20px 18px;border-radius:24px;border:1px solid rgba(var(--rgb),.45);background:linear-gradient(145deg,rgba(var(--bgrgb),.99),rgba(var(--bgrgb),.94));color:var(--ink);box-shadow:0 25px 70px rgba(0,0,0,.4);text-align:center;animation:nxPop .35s cubic-bezier(.2,1.3,.3,1)}
+#nxWaIcon{width:58px;height:58px;margin:0 auto 13px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#25d366,#128c7e);color:white;font-size:27px;font-weight:900;box-shadow:0 10px 25px rgba(37,211,102,.3)}
+#nxWaCard h2{font-size:18px;letter-spacing:1px;margin:0 0 8px;color:var(--r)}
+#nxWaCard p{font-size:11px;line-height:1.7;color:var(--mut);margin:0 0 16px}
+#nxWaActions{display:flex;gap:9px}#nxWaActions button{flex:1;padding:12px 9px;border:0;border-radius:12px;font:900 10px var(--mono);letter-spacing:1px}
+#nxWaLater{background:rgba(var(--rgb),.1);color:var(--r)}#nxWaJoin{background:#20bd5a;color:#fff}
+@keyframes nxFade{from{opacity:0}to{opacity:1}}@keyframes nxPop{from{opacity:0;transform:translateY(20px) scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#nxWaOverlay.on,#nxWaCard{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="rain"></canvas><div class="scan"></div><div id="sp"><i></i></div>
 <main>
   <header class="in">
-    <div class="cube"><div class="cb"><s></s><s></s><s></s><s></s><s></s><s></s></div></div>
+    <div class="cube"><img class="nexo-brand-logo" src="nexo-logo.png" alt="Nexo Editor logo"></div>
     <div><h1 data-t="NEXO_EDITOR">NEXO_EDITOR</h1><div class="sub">VIDEO.EXPLOIT.SUITE v1.0</div></div>
     <div class="rt"><button class="gear" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button><div class="status">&#9679; ONLINE</div></div>
   </header>
+  <section id="nexoWallet" aria-label="Nexo credits">
+    <div class="nx-wallet-left"><span class="nx-wallet-label">NEXO CREDITS</span><strong id="nxCredits">0</strong><small id="nxWalletHint">5 credits required per export</small></div>
+    <button id="nxRewardBtn" type="button">WATCH AD <b>+5</b></button>
+  </section>
+  <div id="nxAdStatus" role="status" aria-live="polite"></div>
+  <div id="nxProgressWrap"><div id="nxProgressTrack"><div id="nxProgressFill"></div></div><span id="nxProgressText">0%</span><button id="nxCancelBtn" type="button">CANCEL</button></div>
 
 <div class="view on" id="v-projects">
   <div class="cch"><small>Video create</small><b>Get started<i><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></i></b></div>
@@ -1355,7 +1386,7 @@ add.style.transform="rotateY("+Math.sin(t/1400)*5+"deg) rotateX("+Math.cos(t/180
 var projects=[];
 function hex(){return Math.random().toString(16).slice(2,10).toUpperCase()}
 function newProject(its){
-var items=its.map(function(it){return{url:it.url,video:it.kind==="video",name:it.name}});
+var items=its.map(function(it){return{url:it.url,video:it.kind==="video",name:it.name,nativePath:it.nativePath,kind:it.kind}});
 var p={name:"Project "+(projects.length+1),items:items,time:new Date(),id:hex()};
 projects.unshift(p);render(p.id);openEditor(p);
 log("imported <em>"+items.length+"</em> clip(s) -> "+p.name,true);
@@ -2783,7 +2814,40 @@ var nxoRestore=restore;restore=function(snap){nxoRestore(snap);if(nrTarget>=0&&s
 var nxoOpenEditor=openEditor;openEditor=function(p){nrTarget=-1;nrDraft=false;nrOn=false;clearInterval(nrTm);nxoOpenEditor(p)};
 /* The timeline clip itself remains visually still on tap; selection and seek still work. */
 tapClip=function(i){var s=segs[i],t=ct(),e=s.start+s.dur;if(!(t>=s.start&&t<e-.001)){stopPlay();if(t>=e-.001)seek(e-.04);else seek(s.start+.001);holdT(350)}if(sel!==i){skipPane=true;setSel(i);skipPane=false}};
+
+/* ================= NEXO ANDROID BRIDGE ================= */
+var nxNative=null,nxCredits=0,nxExportBusy=false,nxRewardBusy=false,nxProjectStoreKey="nexo-native-projects-v1";
+function nxStatus(t){var e=$("nxAdStatus");if(e)e.textContent=t||""}
+function nxProgress(p){var wrap=$("nxProgressWrap"),fill=$("nxProgressFill"),label=$("nxProgressText");if(!wrap)return;wrap.style.display=nxExportBusy?"flex":"none";var n=Math.max(0,Math.min(100,Math.round(Number(p)||0)));if(fill)fill.style.width=n+"%";if(label)label.textContent=n+"%"}
+function nxCancelExport(){if(!nxNative||!nxExportBusy)return;$("nxCancelBtn").disabled=true;nxStatus("Cancelling export...");nxNative.cancelExport().catch(function(e){nxStatus((e&&e.message)||"Could not cancel export.")})}
+function nxWallet(){if($("nxCredits"))$("nxCredits").textContent=String(nxCredits);if($("nxRewardBtn"))$("nxRewardBtn").disabled=nxRewardBusy||!nxNative}
+function nxNativeUrl(path){return window.NexoBridge&&window.NexoBridge.convertFileSrc?window.NexoBridge.convertFileSrc(path):path}
+function nxSaveProjects(){if(!nxNative)return;try{var safe=projects.map(function(p){return{id:p.id,name:p.name,time:(p.time instanceof Date?p.time:new Date(p.time)).toISOString(),items:(p.items||[]).filter(function(x){return !!x.nativePath}).map(function(x){return{name:x.name,video:!!x.video,kind:x.video?"video":"image",nativePath:x.nativePath}})}}).filter(function(p){return p.items.length});localStorage.setItem(nxProjectStoreKey,JSON.stringify(safe))}catch(e){console.warn("Nexo project save failed",e)}}
+function nxRestoreProjects(){if(!nxNative)return;try{var raw=JSON.parse(localStorage.getItem(nxProjectStoreKey)||"[]");projects=raw.map(function(p){return{id:p.id||hex(),name:p.name||"Nexo Project",time:new Date(p.time||Date.now()),items:(p.items||[]).map(function(it){return{name:it.name,video:!!it.video,kind:it.kind|| (it.video?"video":"image"),nativePath:it.nativePath,url:nxNativeUrl(it.nativePath)}})}}).filter(function(p){return p.items.length});render()}catch(e){console.warn("Nexo project restore failed",e)}}
+function nxShowWhatsApp(reason){var old=$("nxWaOverlay");if(old){old.classList.add("on");return}var invite=(window.NEXO_CONFIG&&window.NEXO_CONFIG.whatsappInviteUrl||"").trim();var wrap=document.createElement("div");wrap.id="nxWaOverlay";wrap.innerHTML='<div id="nxWaCard" role="dialog" aria-modal="true" aria-labelledby="nxWaTitle"><div id="nxWaIcon">W</div><h2 id="nxWaTitle">NEXO COMMUNITY</h2><p>Stay connected with Nexo Editor updates, tips and creator news.'+(reason?"<br>Thanks for using Nexo Editor.":"")+(invite?"":"<br><b>Community invite link has not been configured yet.</b>")+'</p><div id="nxWaActions"><button id="nxWaLater" type="button">LATER</button><button id="nxWaJoin" type="button" '+(invite?'':'disabled')+'>'+(invite?'JOIN WHATSAPP':'LINK NOT SET')+'</button></div></div>';
+document.body.appendChild(wrap);$("nxWaLater").onclick=function(){wrap.classList.remove("on");setTimeout(function(){wrap.remove()},220)};$("nxWaJoin").onclick=function(){if(invite)window.open(invite,"_blank","noopener,noreferrer")};wrap.addEventListener("click",function(e){if(e.target===wrap)$("nxWaLater").click()});wrap.classList.add("on")}
+function nxRefreshCredits(){if(!nxNative)return Promise.resolve();return nxNative.getCredits().then(function(r){nxCredits=Number(r.credits)||0;nxWallet();return nxCredits}).catch(function(){nxStatus("Credits unavailable; check native build.");return nxCredits})}
+function nxReward(){if(!nxNative||nxRewardBusy)return;nxRewardBusy=true;nxWallet();nxStatus("Loading rewarded video...");nxNative.showRewarded().then(function(r){if(!r||!r.shown)nxStatus("Rewarded video is not ready. Try again shortly.");else nxStatus("Finish the video to receive 5 credits.")}).catch(function(e){nxStatus((e&&e.message)||"Rewarded video unavailable.")}).finally(function(){nxRewardBusy=false;nxWallet()})}
+function nxMakeNativeItems(mode,files){var jobs=files.map(function(f){var kind=f.kind||((f.mime||"").indexOf("audio/")===0?"audio":(f.mime||"").indexOf("image/")===0?"image":"video");return libMeta({id:++libId,key:"native|"+f.path,url:nxNativeUrl(f.path),name:f.name||"Imported media",kind:kind,nativePath:f.path,hasAudio:true})});Promise.all(jobs).then(function(arr){arr.forEach(function(it){if(it){LIB.push(it);pkSel.push(it.id)}});pkTab=mode==="sound"?"audio":(mode==="extract"?"video":(arr[0]&&arr[0].kind)||"video");pkRender();if(!arr.filter(Boolean).length)toast("NO MEDIA SELECTED OR FILE COULD NOT BE READ")})}
+function nxOpenSystemPicker(mode){if(!nxNative)return;var m=PKM[mode];if(!m)return;nxNative.pickMedia({types:m.k}).then(function(r){var fs=(r&&r.files)||[];if(fs.length)nxMakeNativeItems(mode,fs)}).catch(function(e){nxStatus((e&&e.message)||"Gallery picker could not open.")})}
+var nxOldOpenPk=openPk;openPk=function(mode){nxOldOpenPk(mode);if(nxNative)nxOpenSystemPicker(mode)};
+var nxOldNewProject=newProject;newProject=function(its){nxOldNewProject(its);nxSaveProjects();var n=Number(localStorage.getItem("nexo-project-open-count")||0)+1;localStorage.setItem("nexo-project-open-count",String(n));if(nxNative&&n%3===0)nxNative.showInterstitial().catch(function(){});setTimeout(function(){nxShowWhatsApp("project")},700)};
+var nxOldRender=render;render=function(id){nxOldRender(id);nxSaveProjects()};
+/* Replace the browser chooser on Android with the native system document picker. */
+$("pick").addEventListener("click",function(e){if(nxNative){e.preventDefault();e.stopImmediatePropagation();openPk("project")}},true);
+/* Preserve native file paths through the editor's probe/clip/audio model. */
+var nxOldProbe=probe;probe=function(it){return nxOldProbe(it).then(function(o){if(o&&it.nativePath)o.nativePath=it.nativePath;return o})};
+var nxOldMkAudio=mkAudio;mkAudio=function(it,pref,dur,ofs){var a=nxOldMkAudio(it,pref,dur,ofs);if(a&&it.nativePath)a.nativePath=it.nativePath;return a};
+var nxOldAddClips=addClips;addClips=function(items){nxOldAddClips(items);items.forEach(function(it,j){var target=segs[segs.length-items.length+j];if(target&&it.nativePath)target.nativePath=it.nativePath})};
+function nxExport(){if(!nxNative){toast("NATIVE ANDROID EXPORT ONLY");return}if(nxExportBusy)return;if(nxCredits<5){toast("5 CREDITS REQUIRED — WATCH REWARDED AD");nxStatus("You need 5 credits to export.");return}var items=segs.map(function(s){var speed=s.video?(Number(s.sp)||1):1;return{path:s.nativePath||"",kind:s.video?"video":"image",startMs:Math.max(0,Math.round((s.ofs||0)*1000)),durationMs:Math.max(300,Math.round((s.dur||3)*speed*1000)),timelineDurationMs:Math.max(300,Math.round((s.dur||3)*1000)),speed:speed,muted:!!muted||Number(s.vol)===0,crop:s.crop||null}});if(!items.length||items.some(function(x){return !x.path})){toast("REIMPORT THIS PROJECT FROM GALLERY BEFORE EXPORT");nxStatus("This project has media without native file references. Reimport it from the Android gallery.");return}var audioItems=audios.filter(function(a){return !!a.nativePath}).map(function(a){return{path:a.nativePath,startMs:Math.max(0,Math.round((a.start||0)*1000)),sourceStartMs:Math.max(0,Math.round((a.ofs||0)*1000)),durationMs:Math.max(300,Math.round((a.dur||3)*1000))}});if(audios.length!==audioItems.length){nxStatus("Note: browser-only audio tracks are not included in Android export. Reimport audio from the Android picker.")}nxExportBusy=true;$("exb").disabled=true;$("nxCancelBtn").disabled=false;nxProgress(0);nxStatus("Preparing MP4 export...");nxNative.exportMp4({items:items,audioItems:audioItems}).then(function(r){nxCredits=Number(r.creditsRemaining!=null?r.creditsRemaining:nxCredits-5);nxWallet();toast("MP4 SAVED TO MOVIES / NEXO EDITOR");nxStatus("Export complete. Saved in Movies/Nexo Editor.");log("MP4 export complete <em>saved to Movies/Nexo Editor</em>",true);nxShowWhatsApp("export")}).catch(function(e){nxStatus((e&&e.message)||"Export failed. Credits were not deducted.");toast("EXPORT FAILED // CREDITS RETAINED")}).finally(function(){nxExportBusy=false;$("exb").disabled=false;$("nxCancelBtn").disabled=false;nxProgress(0);nxRefreshCredits()})}
+$("exb").onclick=nxExport;
+$("nxRewardBtn").onclick=nxReward;$("nxCancelBtn").onclick=nxCancelExport;
+function nxInit(){if(!window.NexoBridge||!window.NexoBridge.isNative)return;nxNative=window.NexoBridge.plugin;nxRefreshCredits();nxRestoreProjects();nxNative.addListener("rewardEarned",function(e){nxCredits=Number(e.credits)||nxCredits+5;nxWallet();nxStatus("Reward complete: +5 credits.");toast("+5 NEXO CREDITS ADDED")});nxNative.addListener("exportProgress",function(e){var percent=Math.round(Number(e.progress)||0);nxProgress(percent);nxStatus("Exporting MP4: "+percent+"%")});nxNative.addListener("exportCompleted",function(){nxShowWhatsApp("export")});nxNative.initializeAds().then(function(){nxStatus("LevelPlay ready.")}).catch(function(e){nxStatus("Ads unavailable: "+((e&&e.message)||"check LevelPlay setup"))});setTimeout(function(){if(!sessionStorage.getItem("nexo-wa-opened")){sessionStorage.setItem("nexo-wa-opened","1");nxShowWhatsApp("welcome")}},1600)}
+window.addEventListener("nexoBackButton",function(){var wa=$("nxWaOverlay");if(wa){var later=$("nxWaLater");if(later)later.click();return}if(pkMode){closePk();return}if(fsOn){exitFs();return}if(edOpen){$("xb").click();return}if(document.body.classList.contains("settings-open")){document.body.classList.remove("settings-open");return}});
+window.addEventListener("nexoBridgeReady",nxInit);if(window.NexoBridge)nxInit();
 })();
 </script>
+<script src="./nexo-config.js"></script>
+<script type="module" src="./native-bridge.js"></script>
 </body>
 </html>

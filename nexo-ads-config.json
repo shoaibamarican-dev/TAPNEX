@@ -1,12 +1,14 @@
 {
-  "provider": "Unity LevelPlay",
-  "androidAppKey": "2a3acdf3d",
+  "sdk": "Unity LevelPlay Android SDK",
+  "sdkVersion": "9.8.0",
+  "appKey": "2a3acdf3d",
   "adUnits": {
     "rewarded": "6a99pcsz6hc4gsir",
     "interstitial": "vj91268guy0zrs6d",
     "banner": "y11mcmu8mmj6hw0p"
   },
   "rewardCredits": 5,
+  "exportCostCredits": 5,
   "bannerRefreshSeconds": 30,
-  "notes": "Configuration values only. The native LevelPlay SDK, listeners, loading/showing logic, and reward verification are not implemented by this file."
+  "note": "Identifiers are configured in native Android source. Add required mediation network adapters in LevelPlay setup and verify delivery on a test device."
 }
