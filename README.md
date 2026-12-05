@@ -1,43 +1,66 @@
-# TAPNEX — device-only Android source
+# Nexo Editor — Android project
 
-This variant keeps the Android app project and removes Firebase Authentication, Firestore, Cloud Functions, server accounts, credits, and wallet dependencies. App selection and click-point settings are stored locally on the device.
+This repository preserves the supplied single-file editor as `www/index.html` and wraps it with Capacitor for Android. Package ID: `com.nexo.editor`.
 
-## Included app features
+## Build APK on GitHub (recommended for Android/Termux users)
 
-- Existing TAPNEX dark interface, splash screen, app picker, and local device profile
-- Locally stored selected target app
-- Floating control panel that appears when the selected target app enters the foreground (requires the user to enable Android overlay and Accessibility permissions)
-- User-configured click points, draggable/lockable positions, adjustable interval controls, and a press-and-hold control that stops when released
-- AdMob banner integration; debug APKs use Google's official test banner ad unit
-- GitHub Actions workflow that builds and uploads a debug APK automatically
+1. Create a new empty GitHub repository named `Nexo-Editor`.
+2. Upload/push every file in this folder to the repository's `main` branch.
+3. Open the repository → **Actions** → **Build Nexo Editor Android APK**.
+4. Wait for the workflow to finish with a green check.
+5. Open the finished workflow run → **Artifacts** → download `Nexo-Editor-debug-apk`.
+6. Extract the artifact ZIP. The APK inside is `app-debug.apk`.
 
-## Removed
+Every push to `main` or `master` triggers a new debug APK build. This is a debug APK, not a signed Play Store release.
 
-- Firebase login / Google sign-in
-- Firebase Firestore and Cloud Functions
-- Wallet, credits, and server-side session unlock
+## Termux commands (run inside the extracted project folder)
 
-There is no cloud account or sync. Clearing app data or uninstalling the app removes its locally stored settings. Tapping an app in the App Library shows a "Watch ad to unlock" dialog (rewarded ad, with a Cancel option) before the app opens. Debug builds use Google test ads; release builds use the real TAPNEX AdMob units (set `TAPNEX_LIVE_ADS=true` to use real ads in debug too). The floating controls are drawn by the accessibility service (accessibility overlay), so they appear over games without the extra pop-up permissions. This source does not include game-specific rapid-fire presets or anti-cheat bypasses.
+```bash
+pkg update -y
+pkg install nodejs-lts git -y
+node -v
+npm install
+git init
+```
 
-## Build the APK using GitHub (no local Android Studio required)
+Then connect your empty GitHub repository. Replace `YOUR_GITHUB_USERNAME` with your own GitHub username:
 
-1. Download and extract this ZIP.
-2. Upload **all files and folders inside** the extracted `TAPNEX` folder to your GitHub repository (the files `settings.gradle.kts`, `gradlew`, `gradle/`, `app/`, and `.github/` must be at the repository root).
-3. Commit the files to the `main` branch (or `master`). The workflow also supports manual runs.
-4. In GitHub, open the repository's **Actions** tab.
-5. Select **TAPNEX Android APK**, then click **Run workflow** if it has not already started after your push.
-6. Open the completed workflow run. Under **Artifacts**, download **TAPNEX-debug-APK**.
-7. Extract the artifact ZIP; it contains `app-debug.apk`. Transfer that APK to your Android device and install it.
+```bash
+git branch -M main
+git add .
+git commit -m "Initial Nexo Editor project"
+git remote add origin https://github.com/YOUR_GITHUB_USERNAME/Nexo-Editor.git
+git push -u origin main
+```
 
-The first GitHub build may take several minutes while Gradle downloads dependencies. The workflow uses GitHub-hosted build resources and does not require Firebase or Blaze billing.
+For later updates:
 
-## Build details and limitations
+```bash
+git add .
+git commit -m "Update Nexo Editor"
+git push
+```
 
-- Application ID: `com.tapnex.autoclicker`
-- Minimum Android version: Android 8.0 (API 26)
-- Compile/target SDK: Android 15 (API 35)
-- The GitHub workflow creates a **debug-signed test APK**, not a Play Store release-signed APK.
-- Debug ads use Google's official test banner unit. Do not click test ads repeatedly or use test ads in a published release.
-- Android Accessibility controls are general-purpose and user-configured. Use them responsibly and follow the rules of apps in which they are enabled.
+If Git says `remote origin already exists`, use:
 
-This archive is source code for GitHub Actions to build. It is not itself an APK, and a successful build still needs to be confirmed by the GitHub Actions run.
+```bash
+git remote set-url origin https://github.com/YOUR_GITHUB_USERNAME/Nexo-Editor.git
+git push -u origin main
+```
+
+## Current implementation status — read before publishing
+
+This package is a Capacitor Android build scaffold containing the original HTML source and an automated debug-APK workflow. It is **not yet a completed native video editor**. The following items are still not implemented and must not be advertised as working:
+
+- The source HTML's Export button currently displays `EXPORT // COMING SOON`; there is no MP4/H.264/AAC export engine.
+- A custom MediaStore gallery browser with Videos/Photos tabs and multi-select is not implemented. The original HTML file input remains, so Android's standard file picker may be used by WebView.
+- Native Unity LevelPlay SDK initialization, banner/interstitial/rewarded loading/showing/listeners, and server-side or SDK reward validation are not implemented. `nexo-ads-config.json` only stores the supplied IDs and key; it does not make ads appear.
+- The requested WhatsApp welcome popup and lifecycle triggers are not implemented.
+- Project persistence, native share/save-to-Movies integration, and full-screen/back-button/keep-screen-on native handling are not implemented.
+
+The APK workflow compiles the Android wrapper around the existing HTML; a successful build does not mean the above features work. Do real-device testing before distribution.
+
+## Technical references
+
+- Capacitor Android: https://capacitorjs.com/docs/v8/android
+- Unity LevelPlay Android SDK integration: https://docs.unity.com/en-us/grow/levelplay/sdk/android/sdk-integration

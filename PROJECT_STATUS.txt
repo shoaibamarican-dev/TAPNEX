@@ -1,0 +1,18 @@
+NEXO EDITOR PROJECT STATUS
+
+Included:
+- Original user-provided index.html preserved unchanged
+- Capacitor 8 package/config scaffold
+- Android package ID com.nexo.editor
+- GitHub Actions debug APK build workflow
+- Supplied LevelPlay app key and ad unit IDs recorded in nexo-ads-config.json
+- Beginner GitHub/Termux instructions
+
+Not implemented:
+- MP4 export engine
+- Native MediaStore gallery UI
+- LevelPlay Android SDK runtime integration and callbacks
+- WhatsApp welcome popup
+- Project persistence / native media save-share / advanced native lifecycle integration
+
+Do not call this a complete feature-finished video editor APK. The GitHub workflow produces a wrapper APK only.

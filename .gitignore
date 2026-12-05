@@ -1,10 +1,9 @@
+node_modules/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
 *.jks
 *.keystore
-*/build/
-.gradle/
-.idea/
-build/
-functions/.env
-functions/lib/
-local.properties
-node_modules/
+.env
+.DS_Store

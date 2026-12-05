@@ -1,0 +1,12 @@
+{
+  "provider": "Unity LevelPlay",
+  "androidAppKey": "2a3acdf3d",
+  "adUnits": {
+    "rewarded": "6a99pcsz6hc4gsir",
+    "interstitial": "vj91268guy0zrs6d",
+    "banner": "y11mcmu8mmj6hw0p"
+  },
+  "rewardCredits": 5,
+  "bannerRefreshSeconds": 30,
+  "notes": "Configuration values only. The native LevelPlay SDK, listeners, loading/showing logic, and reward verification are not implemented by this file."
+}
