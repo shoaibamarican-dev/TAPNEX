@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Path Breaker Owner</title>
+<style>body{font-family:system-ui;background:#14122b;color:#fff;margin:0;padding:16px}h1{font-size:20px}.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.c{background:#241f4d;border-radius:14px;padding:14px}.c b{display:block;font-size:28px;color:#ffe14d}input,button{padding:10px;border-radius:10px;border:0;width:100%;box-sizing:border-box;margin:6px 0}button{background:#ffb300;font-weight:700}.bar{height:10px;background:#ffe14d;border-radius:5px;margin:2px 0 8px}</style></head><body>
+<h1>Path Breaker - Owner Dashboard</h1><div id="setup"><input id="u" placeholder="Firebase Database URL (https://xxxx.firebaseio.com)"><button onclick="save()">Save & Show</button></div>
+<div id="out"></div><script>
+const $=id=>document.getElementById(id);function save(){localStorage.setItem("pbdb",$("u").value.trim().replace(/\/$/,""));go()}
+async function go(){const u=localStorage.getItem("pbdb")||"https://pathbreaker-13a7a-default-rtdb.firebaseio.com";$("setup").style.display="none";try{const d=await(await fetch(u+"/players.json")).json()||{};const a=Object.values(d),n=Date.now(),H=36e5;
+const c=t=>a.filter(x=>n-x.seen<t).length,nw=a.filter(x=>n-x.first<24*H).length,L={};a.forEach(x=>{const k=Math.ceil((x.lvl||1)/10)*10;L[k]=(L[k]||0)+1});
+const mx=Math.max(1,...Object.values(L));
+$("out").innerHTML='<div class="g"><div class="c">Playing now<b>'+c(3*6e4)+'</b></div><div class="c">Active today<b>'+c(24*H)+'</b></div><div class="c">Active 7 days<b>'+c(168*H)+'</b></div><div class="c">Total players<b>'+a.length+'</b></div><div class="c">New today<b>'+nw+'</b></div></div><h3>Players by level</h3>'+Object.keys(L).sort((x,y)=>x-y).map(k=>'<div>Up to level '+k+': '+L[k]+'</div><div class="bar" style="width:'+L[k]/mx*100+'%"></div>').join("")+'<button onclick="localStorage.removeItem(\'pbdb\');location.reload()">Change database URL</button>'}catch(e){$("out").textContent="Could not load. Check the URL and rules."}}
+go();setInterval(go,15000);</script></body></html>

@@ -1,0 +1,5 @@
+-keepattributes RuntimeVisibleAnnotations
+-keepclassmembers class * { @android.webkit.JavascriptInterface <methods>; }
+-keep class com.unity3d.mediation.rewarded.LevelPlayReward { *; }
+-dontwarn com.ironsource.**
+-dontwarn com.unity3d.mediation.**
